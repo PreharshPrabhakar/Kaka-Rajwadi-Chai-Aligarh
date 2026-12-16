@@ -1,0 +1,1286 @@
+<!doctype html>
+<html lang="eng">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#32120f">
+    <link rel="icon" type="image/png" href="kaka-rajwadi-logo-transparent.png">
+    <title>Kaka Rajwadi Chai | Aligarh</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --ink: #32120f;
+            --red: #591d19;
+            --cream: #fbf5e8;
+            --paper: #fffdf8;
+            --gold: #d59c44;
+            --muted: #81766a;
+            --line: #eadfcd;
+            --green: #42664a
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background-color: #f6eddd;
+            background-image: linear-gradient(rgba(246, 237, 221, .82), rgba(246, 237, 221, .82)), url('chai-doodle-pattern.png');
+            background-size: auto, 520px 780px;
+            background-position: 0 0;
+            background-repeat: repeat;
+            color: var(--ink);
+            font-family: 'DM Sans', 'Noto Sans Devanagari', sans-serif
+        }
+
+        button,
+        input,
+        select {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer;
+            transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, color .18s ease, border-color .18s ease
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px #32120f1d
+        }
+
+        button:active {
+            transform: scale(.97)
+        }
+
+        button:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 3px
+        }
+
+        .topbar {
+            background: var(--ink);
+            color: #f9edd8;
+            text-align: center;
+            padding: 9px 18px;
+            font-size: 12px;
+            letter-spacing: .06em
+        }
+
+        .topbar b {
+            color: #efbc69
+        }
+
+        .nav {
+            height: 85px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: var(--paper);
+            box-shadow: 0 3px 14px #32120f12;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 max(calc((84vw - 1600px)/2), 24px);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px
+        }
+
+        .brandmark {
+            width: 44px;
+            height: 44px;
+            border: 2px solid var(--red);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: var(--red);
+            font-size: 25px
+        }
+
+        .brand-logo {
+            width: 115px;
+            height: auto;
+            object-fit: contain;
+            display: block
+        }
+
+        .brand-name-row {
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .brand-mascot {
+            width: 65px;
+            height: auto;
+            object-fit: contain;
+            object-position: center bottom;
+            align-self: center
+        }
+
+        .brandname {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            font-weight: 800;
+            line-height: 1.05
+        }
+
+        .brandname .brand-initial {
+            font-size: 1.3em;
+            color: #8b3c25;
+            line-height: 0
+        }
+
+        .brandname small {
+            display: block;
+            font-family: 'DM Sans';
+            font-size: 10px;
+            letter-spacing: .18em;
+            color: var(--muted);
+            margin-top: 4px
+        }
+
+        .navlinks {
+            display: flex;
+            align-items: center;
+            gap: 27px
+        }
+
+        .navlinks a {
+            position: relative;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            color: var(--ink);
+            transition: color .22s ease, transform .22s ease
+        }
+
+        .navlinks a:after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -7px;
+            height: 2px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .24s ease
+        }
+
+        .navlinks a:hover,
+        .navlinks a:focus-visible {
+            color: var(--red);
+            transform: translateY(-2px)
+        }
+
+        .navlinks a:hover:after,
+        .navlinks a:focus-visible:after {
+            transform: scaleX(1)
+        }
+
+        .cartbtn {
+            transition: transform .2s ease, box-shadow .2s ease
+        }
+
+        .cartbtn:hover,
+        .cartbtn:focus-visible {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 16px #32120f2b
+        }
+
+        .cartbtn span {
+            transition: transform .2s ease
+        }
+
+        .cartbtn:hover span {
+            transform: scale(1.1)
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            .navlinks a,
+            .navlinks a:after,
+            .cartbtn,
+            .cartbtn span,
+            button {
+                transition: none !important
+            }
+
+            .navlinks a:hover,
+            .cartbtn:hover,
+            button:hover,
+            button:active {
+                transform: none !important
+            }
+        }
+
+        .cartbtn,
+        .primary {
+            background: var(--red);
+            color: #fff8ed;
+            border: 0;
+            border-radius: 7px;
+            padding: 12px 17px;
+            font-weight: 700
+        }
+
+        .cartbtn span {
+            background: #f2c675;
+            color: var(--ink);
+            border-radius: 20px;
+            padding: 2px 7px;
+            margin-left: 5px
+        }
+
+        .hero {
+            margin: auto;
+            padding: 60px 75px 48px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 45px;
+            align-items: center;
+            min-height: 415px;
+            position: relative;
+            isolation: isolate;
+            background-image: url('hero-garden-cup.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat
+        }
+
+        .hero:before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(90deg, rgba(251, 245, 232, .96) 0%, rgba(251, 245, 232, .88) 39%, rgba(251, 245, 232, .46) 62%, rgba(251, 245, 232, .02) 88%);
+            box-shadow: 0px 4px 25px rgb(89 29 25);
+        }
+
+        .hero>* {
+            position: relative;
+            z-index: 1
+        }
+
+        .hero>div:first-child {
+            max-width: 610px
+        }
+
+        .heroart {
+            display: none
+        }
+
+        .eyebrow {
+            color: #a06c29;
+            text-transform: uppercase;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .2em
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', 'Noto Sans Devanagari', serif;
+            font-size: clamp(40px, 5vw, 64px);
+            line-height: 1.04;
+            margin: 15px 0 18px;
+            letter-spacing: -.04em
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            color: #a44528
+        }
+
+        .hero p {
+            color: #71665b;
+            max-width: 490px;
+            line-height: 1.75;
+            font-size: 15px
+        }
+
+        .heroactions {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px
+        }
+
+        .secondary {
+            border: 1px solid #c9b79b;
+            color: var(--ink);
+            background: transparent;
+            border-radius: 7px;
+            padding: 12px 17px;
+            font-weight: 700
+        }
+
+        .heroart {
+            display: none
+        }
+
+        .hero-cup {
+            width: 100%;
+            height: 355px;
+            object-fit: contain;
+            filter: drop-shadow(0 14px 18px #34200d24)
+        }
+
+        .heroart:before,
+        .heroart:after {
+            display: none
+        }
+
+        .hero-logo {
+            width: min(88%, 440px);
+            height: auto;
+            max-height: 230px;
+            object-fit: contain;
+            background: #fff;
+            border-radius: 12px;
+            padding: 8px;
+            z-index: 1;
+            box-shadow: 0 10px 28px #43200b35
+        }
+
+        .cup {
+            font-size: 138px;
+            filter: drop-shadow(0 12px 10px #43200b55);
+            z-index: 1
+        }
+
+        .artbadge {
+            position: absolute;
+            z-index: 2;
+            background: #fff9ed;
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+            right: 2%;
+            bottom: 13%;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--red);
+            transform: rotate(9deg);
+            box-shadow: 0 5px 20px #37160e35
+        }
+
+        .artbadge strong {
+            display: block;
+            font-size: 24px
+        }
+
+        .stats {
+            margin: 25px 60px 25px;
+            padding: 0 24px;
+            display: flex;
+            gap: 35px;
+            color: #786c60;
+            font-size: 12px
+        }
+
+        .stats b {
+            color: var(--ink);
+            font-size: 16px;
+            margin-right: 5px
+        }
+
+        .section {
+            margin: auto 60px;
+            padding: 14px 24px 70px
+        }
+
+        .sectionhead {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            margin-bottom: 23px
+        }
+
+        .section h2 {
+            font-family: 'Playfair Display', 'Noto Sans Devanagari', serif;
+            font-size: 34px;
+            margin: 7px 0 0
+        }
+
+        .sectionhead p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .menu-layout {
+            display: grid;
+            grid-template-columns: 1fr 370px;
+            gap: 65px
+        }
+
+        .menu-panel {
+            background: rgba(255, 253, 248, .94);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 23px
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            border-bottom: 1px solid var(--line);
+            padding-bottom: 16px;
+            margin-bottom: 12px
+        }
+
+        .tab {
+            background: transparent;
+            border: 1px solid transparent;
+            padding: 8px 12px;
+            color: #786c60;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700
+        }
+
+        .tab.active {
+            background: #f6ead4;
+            border-color: #ebd8b7;
+            color: var(--red)
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3px 25px
+        }
+
+        .item {
+            padding: 16px 0;
+            border-bottom: 1px solid #eee5d7;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px
+        }
+
+        .item h3 {
+            font-size: 15px;
+            margin: 0 0 4px
+        }
+
+        .item p {
+            font-size: 12px;
+            color: var(--muted);
+            margin: 0
+        }
+
+        .price {
+            font-weight: 800;
+            white-space: nowrap;
+            color: var(--red)
+        }
+
+        .add {
+            border: 1px solid #d8c8ad;
+            background: #fffaf0;
+            color: var(--red);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 800;
+            margin-top: 8px
+        }
+
+        .qty-control {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 8px;
+            border: 1px solid #d8c8ad;
+            border-radius: 24px;
+            padding: 3px 6px;
+            background: #fffaf0;
+            color: var(--red);
+            font-weight: 800
+        }
+
+        .qty-control button {
+            width: 25px;
+            height: 25px;
+            border: 0;
+            border-radius: 50%;
+            background: #f1e4cc;
+            color: var(--red);
+            font-size: 18px;
+            font-weight: 800;
+            line-height: 1
+        }
+
+        .qty-control span {
+            min-width: 14px;
+            text-align: center
+        }
+
+        .cart-toast {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            max-width: calc(100vw - 32px);
+            padding: 12px 15px;
+            border-radius: 10px;
+            background: #fffdf8;
+            color: var(--ink);
+            box-shadow: 0 12px 35px #32120f30;
+            border: 1px solid var(--line);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(16px);
+            transition: .22s ease
+        }
+
+        .cart-toast.show {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0)
+        }
+
+        .cart-toast button {
+            border: 0;
+            background: transparent;
+            color: var(--red);
+            font-weight: 800
+        }
+
+        .cart-toast .toast-close {
+            font-size: 18px;
+            color: var(--muted);
+            padding: 0 2px
+        }
+
+        .sidecard {
+            background: rgba(240, 226, 200, .94);
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .sidecard h3 {
+            font-family: 'Playfair Display', serif;
+            margin: 0 0 7px;
+            font-size: 21px
+        }
+
+        .sidecard p {
+            font-size: 13px;
+            line-height: 1.65;
+            color: #746453
+        }
+
+        .location {
+            border-top: 1px solid #ddcbaa;
+            padding: 13px 0
+        }
+
+        .location strong {
+            display: block;
+            font-size: 14px
+        }
+
+        .location span {
+            font-size: 12px;
+            color: #756654
+        }
+
+        .link {
+            color: #823622;
+            font-weight: 700;
+            font-size: 12px;
+            text-decoration: none
+        }
+
+        .order-section {
+            background: rgba(50, 18, 15, .91);
+            color: #fff5e5;
+            padding: 55px 90px
+        }
+
+        .order-inner {
+            max-width: 1480px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 200px;
+            align-items: center
+        }
+
+        .order-inner h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin: 8px 0 12px
+        }
+
+        .order-inner p {
+            color: #decab0;
+            line-height: 1.7;
+            font-size: 14px
+        }
+
+        .order-card {
+            background: #fffaf0;
+            color: var(--ink);
+            border-radius: 12px;
+            padding: 21px
+        }
+
+        .order-card label {
+            font-size: 12px;
+            font-weight: 700;
+            display: block;
+            margin: 0 0 7px
+        }
+
+        .order-card select,
+        .order-card input {
+            width: 100%;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            background: white;
+            padding: 11px;
+            margin-bottom: 14px;
+            color: var(--ink)
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        .order-card .primary {
+            width: 100%
+        }
+
+        .payment-note {
+            font-size: 11px !important;
+            color: #827565 !important;
+            text-align: center;
+            margin: 10px 0 0 !important
+        }
+
+        .footer-logo {
+            width: 85px;
+            height: auto;
+            object-fit: contain;
+            background: transparent;
+            border-radius: 0;
+            vertical-align: middle;
+            margin-right: 10px
+        }
+
+        .footer {
+            max-width: 1480px;
+            margin: auto;
+            padding: 18px 60px;
+            display: flex;
+            justify-content: space-between;
+            color: #81766a;
+            font-size: 15px
+        }
+
+        .modalback {
+            position: fixed;
+            inset: 0;
+            background: #1d110dc4;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            z-index: 20
+        }
+
+        .modalback.show {
+            display: flex
+        }
+
+        .modal {
+            width: min(480px, 100%);
+            background: var(--paper);
+            border-radius: 14px;
+            padding: 26px;
+            max-height: 90vh;
+            overflow: auto
+        }
+
+        .modalhead {
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .modal h2 {
+            font-family: 'Playfair Display', serif;
+            margin: 0
+        }
+
+        .close {
+            border: 0;
+            background: transparent;
+            font-size: 24px;
+            color: var(--ink)
+        }
+
+        .cartline {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--line);
+            font-size: 14px
+        }
+
+        .empty {
+            color: var(--muted);
+            font-size: 14px;
+            padding: 25px 0
+        }
+
+        .total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 800;
+            padding: 17px 0
+        }
+
+        .success {
+            text-align: center;
+            padding: 20px 5px
+        }
+
+        .success .check {
+            font-size: 55px
+        }
+
+        .success h2 {
+            margin: 10px 0
+        }
+
+        .success p {
+            color: var(--muted);
+            line-height: 1.6
+        }
+
+        .tag {
+            display: inline-block;
+            background: #f1e4cc;
+            color: #80552a;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700
+        }
+
+        @media(max-width:800px) {
+            .nav {
+                height: 68px;
+                padding: 0 18px
+            }
+
+            .brand {
+                gap: 7px
+            }
+
+            .brand-logo {
+                width: 48px
+            }
+
+            .brand-name-row {
+                gap: 4px
+            }
+
+            .brandname {
+                font-size: 15px
+            }
+
+            .brandname small {
+                font-size: 8px;
+                letter-spacing: .12em
+            }
+
+            .brand-mascot {
+                width: 32px;
+                height: 48px
+            }
+
+            .navlinks a {
+                display: none
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding-top: 38px;
+                gap: 30px;
+                min-height: 520px;
+                background-position: 70% center
+            }
+
+            .hero:before {
+                background: linear-gradient(180deg, rgba(251, 245, 232, .96) 0%, rgba(251, 245, 232, .84) 55%, rgba(251, 245, 232, .08) 100%)
+            }
+
+            .heroart {
+                min-height: 230px
+            }
+
+            .hero-logo {
+                max-height: 190px
+            }
+
+            .cup {
+                font-size: 105px
+            }
+
+            .stats {
+                        font-size: 8px;
+                        margin: 20px 70px;
+                        padding: 0px 0px;
+            }
+
+            .section {
+                        margin: auto 30px;
+            }
+            
+            .order-section {
+                        padding: 55px 46px;
+            }
+
+            .menu-layout {
+                grid-template-columns: 1fr
+            }
+
+            .order-inner {
+                grid-template-columns: 1fr;
+                gap: 50px
+            }
+
+            .sectionhead {
+                align-items: start;
+                flex-direction: column;
+                gap: 9px
+            }
+        }
+
+        @media(max-width:520px) {
+            .hero h1 {
+                font-size: 43px
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr
+            }
+
+            .menu-panel {
+                padding: 15px
+            }
+
+            .tabs {
+                overflow: auto
+            }
+
+            .section h2 {
+                font-size: 29px
+            }
+
+            .heroactions button {
+                padding: 11px 13px
+            }
+
+            .stats {
+                font-size: 11px
+            }
+
+            .footer {
+                gap: 10px;
+                flex-direction: column;
+                padding: 20px;
+            }
+        }
+
+        .opening-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background-color: #f6eddd;
+            background-image: linear-gradient(rgba(246, 237, 221, .82), rgba(246, 237, 221, .82)), url('chai-doodle-pattern.png');
+            background-size: auto, 520px 780px;
+            background-position: 0 0;
+            background-repeat: repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            transition: opacity .75s ease, visibility .75s ease
+        }
+
+        .opening-screen.leaving {
+            opacity: 0;
+            visibility: hidden
+        }
+
+        .opening-content {
+            text-align: center;
+            color: #32120f;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            animation: welcome-rise .75s ease both
+        }
+
+        .opening-greeting {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 205px
+        }
+
+        .opening-namaste {
+            transform: translateX(50px) scale(1.45);
+            transform-origin: center
+        }
+
+        .opening-top {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            height: 220px;
+            transform: translateX(-134px)
+        }
+
+        .opening-logo {
+            width: 450px;
+            height: auto;
+            background: transparent;
+            border-radius: 0;
+            padding: 0;
+            filter: drop-shadow(0 8px 24px #17090555)
+        }
+
+        .opening-namaste {
+            margin: 0;
+            margin-left: -105px;
+            margin-top: 110px;
+            color: #651b24;
+            font-size: clamp(36px, 3vw, 21px);
+            font-weight: 800;
+            letter-spacing: .12em;
+            min-height: 1.5em
+        }
+
+        .opening-welcome {
+            margin: 0;
+            min-height: 1.7em;
+            font-family: 'Noto Sans Devanagari', 'Playfair Display', serif;
+            font-size: clamp(23px, 5vw, 36px);
+            font-weight: 700;
+            letter-spacing: .01em
+        }
+
+        .typing-cursor:after {
+            content: ' ';
+            display: inline-block;
+            height: 1em;
+            border-right: 2px solid #efbd70;
+            margin-left: 4px;
+            vertical-align: -.13em;
+            animation: cursor-blink .7s steps(2, start) infinite
+        }
+
+        .opening-screen.leaving .typing-cursor:after {
+            display: none
+        }
+
+        @keyframes cursor-blink {
+            to {
+                visibility: hidden
+            }
+        }
+
+        @keyframes welcome-rise {
+            from {
+                opacity: 0;
+                transform: translateY(16px) scale(.98)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1)
+            }
+        }
+
+        @media(max-width:600px) {
+            .opening-greeting {
+                min-height: 170px
+            }
+
+            .opening-mascot {
+                width: 42vw;
+                height: 175px;
+                transform: translateX(38px)
+            }
+
+            .opening-namaste {
+                font-size: 15px;
+                letter-spacing: .08em;
+                transform: translateX(38px) scale(1.45)
+            }
+
+            .opening-top {
+                height: 175px;
+                gap: 8px;
+                transform: translateX(-55px)
+            }
+
+            .opening-logo {
+                width: 28vw;
+                max-width: 115px
+            }
+
+            .opening-welcome {
+                font-size: clamp(19px, 6vw, 27px)
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            .opening-content {
+                animation: none
+            }
+
+            .opening-screen {
+                transition: none
+            }
+
+            .typing-cursor:after {
+                animation: none
+            }
+        }
+
+        .opening-mascot {
+            width: 230px;
+            height: 220px;
+            object-fit: contain;
+            object-position: center bottom;
+            border-radius: 0;
+            background: transparent;
+            filter: drop-shadow(0 8px 16px #17090533);
+            transform: translateX(50px)
+        }
+
+        .hero-mascot {
+            width: min(78%, 320px);
+            height: 355px;
+            object-fit: contain;
+            object-position: center bottom;
+            z-index: 1;
+            filter: drop-shadow(0 12px 14px #43200b22)
+        }
+
+        .sidecard {
+            position: relative;
+            overflow: hidden
+        }
+
+        .outlet-mascot {
+            float: right;
+            width: 78px;
+            height: 98px;
+            object-fit: cover;
+            object-position: center 18%;
+            border-radius: 45px;
+            background: #e4d9c7;
+            margin: -5px -5px 8px 10px
+        }
+
+        .order-mascot {
+            position: absolute;
+            right: -35px;
+            bottom: -95px;
+            width: 150px;
+            height: auto;
+            object-fit: cover;
+            object-position: center 15%;
+            border-radius: 60px 60px 0 0;
+            opacity: .94
+        }
+
+        .order-inner>div:first-child {
+            position: relative;
+            padding-right: 110px;
+            min-height: 190px
+        }
+
+        .footer-mascot {
+            width: 32px;
+            height: 36px;
+            object-fit: cover;
+            object-position: center 16%;
+            vertical-align: middle;
+            border-radius: 20px;
+            margin-right: 7px
+        }
+
+        @media(max-width:800px) {
+            .hero-mascot {
+                height: 240px
+            }
+
+            .order-mascot {
+                width: auto;
+                height: 208px;
+                bottom: 7px;
+            }
+        }
+    /* Welcome layout: Kaka left, greeting right, centered logo below. */
+.opening-content{gap:14px!important}
+.opening-top{display:flex!important;align-items:center!important;justify-content:center!important;gap:24px!important;height:220px!important;transform:none!important}
+.opening-mascot{width:230px!important;height:220px!important;object-fit:contain!important;transform:none!important}
+.opening-top .opening-namaste{margin:0!important;transform:none!important;font-size:clamp(28px,3.4vw,38px)!important;letter-spacing:.08em!important;min-height:1.5em}
+.opening-logo{width:min(68vw,360px)!important;height:auto!important;margin:0!important;padding:0!important;background:transparent!important;align-self:center!important}
+@media(max-width:600px){.opening-content{gap:10px!important}.opening-top{height:160px!important;gap:10px!important}.opening-mascot{width:42vw!important;height:160px!important}.opening-top .opening-namaste{font-size:clamp(20px,6vw,29px)!important}.opening-logo{width:min(68vw,280px)!important}}/* Centered welcome stack: Kaka, Namaste, logo, then welcome line. */
+.opening-content{gap:12px!important}
+.opening-top{display:flex!important;align-items:center!important;justify-content:center!important;width:250px!important;height:220px!important;transform:none!important}
+.opening-mascot{width:230px!important;height:220px!important;object-fit:contain!important;transform:none!important}
+.opening-content>.opening-namaste{margin:0!important;margin-left:0!important;margin-top:0!important;transform:none!important;text-align:center!important;font-size:clamp(28px,3.4vw,38px)!important;letter-spacing:.08em!important;min-height:1.5em}
+.opening-logo{width:min(68vw,360px)!important;height:auto!important;margin:0!important;padding:0!important;align-self:center!important}
+@media(max-width:600px){.opening-content{gap:10px!important}.opening-top{width:100%!important;height:160px!important}.opening-mascot{width:42vw!important;height:160px!important}.opening-content>.opening-namaste{font-size:clamp(20px,6vw,29px)!important}.opening-logo{width:min(68vw,280px)!important}}</style>
+</head>
+
+<body>
+    <div class="opening-screen" id="openingScreen" aria-label="Welcome to Kaka Rajwadi Chai">
+        <div class="opening-content"><div class="opening-top"><img class="opening-mascot" src="kaka-namaste-transparent.png" alt="Kaka haath jodkar namaste karte hue"></div><h1 class="opening-namaste"><span id="namasteText" class="typing-cursor"></span></h1><img class="opening-logo" src="kaka-rajwadi-logo-transparent.png" alt="Kaka Rajwadi Chai"><p class="opening-welcome"><span id="welcomeText" class="typing-cursor"></span></p></div>
+    </div>
+    <div class="topbar">Aligarh ki apni chai <b>•</b> Roz ki chuski, Rajwadi andaaz</div>
+    <nav class="nav">
+        <div class="brand"><img class="brand-logo" src="kaka-rajwadi-logo-transparent.png" alt="Kaka Rajwadi Chai logo">
+            <div class="brand-name-row">
+                <div class="brandname"><span class="brand-initial">K</span>aka <span
+                        class="brand-initial">R</span>ajwadi <span class="brand-initial">C</span>hai<small>ALIGARH •
+                        EST. WITH LOVE</small></div><img class="brand-mascot" src="kaka-namaste-transparent.png"
+                    alt="Kaka haath jodkar namaste karte hue">
+            </div>
+        </div>
+        <div class="navlinks"><a href="#menu">Menu</a><a href="#outlets">Our outlets</a><a href="#order">Order
+                online</a><button class="cartbtn" onclick="openCart()">Your order <span id="cartcount">0</span></button>
+        </div>
+    </nav>
+    <header class="hero">
+        <div>
+            <div class="eyebrow">Ek cup apnapan ka</div>
+            <h1>Chai ho toh<br><em>Rajwadi wali.</em></h1>
+            <p>Garam chai, apne shehar ka swaad aur har mulaqat ko khaas banane wali chuski. Gandhi Park aur Sootmil,
+                Aligarh mein aapka swagat hai.</p>
+            <div class="heroactions"><button class="primary"
+                    onclick="document.querySelector('#menu').scrollIntoView({behavior:'smooth'})">Menu dekhein
+                    →</button><button class="secondary"
+                    onclick="document.querySelector('#order').scrollIntoView({behavior:'smooth'})">QR se order
+                    karein</button></div>
+        </div>
+        <div class="heroart"><img class="hero-cup" src="branded-chai-cup.png"
+                alt="Kaka Rajwadi logo wala chai cup aur saucer"></div>
+    </header>
+    <div class="stats"><span><b>2</b> Aligarh outlets</span><span><b>Fresh</b> har cup mein</span><span><b>Easy</b> QR
+            ordering</span></div>
+    <section class="section" id="menu">
+        <div class="sectionhead">
+            <div>
+                <div class="eyebrow">Kuch garam, kuch tasty</div>
+                <h2>Hamare menu se</h2>
+            </div>
+            <p>Chai ke saath kuch khaas bhi ho jaaye?</p>
+        </div>
+        <div class="menu-layout">
+            <div class="menu-panel">
+                <div class="tabs"><button class="tab active" onclick="showMenu('chai',this)">Chai &
+                        Coffee</button><button class="tab" onclick="showMenu('snacks',this)">Snacks</button></div>
+                <div class="menu-grid" id="menugrid"></div>
+            </div>
+            <aside class="sidecard" id="outlets">
+                <div class="eyebrow">Aas paas hi hain</div><img class="outlet-mascot" src="kaka-mascot.png" alt="Kaka">
+                <h3>Milte hain outlet par</h3>
+                <p>Apna nearest Kaka Rajwadi Chai outlet chunein aur seedha raasta paayein.</p>
+                <div class="location"><strong>Gandhi Park</strong><span>Aligarh, Uttar Pradesh</span><br><a class="link"
+                        target="_blank" href="https://maps.google.com/?q=Kaka+Rajwadi+Chai+Gandhi+Park+Aligarh">Google
+                        Maps par dekhein ↗</a></div>
+                <div class="location"><strong>Sootmil</strong><span>Aligarh, Uttar Pradesh</span><br><a class="link"
+                        target="_blank" href="https://maps.google.com/?q=Kaka+Rajwadi+Chai+Sootmil+Aligarh">Google Maps
+                        par dekhein ↗</a></div>
+                <div class="location"><strong>Contact</strong><span>Demo number: +91 90000 00000</span></div>
+            </aside>
+        </div>
+    </section>
+    <section class="order-section" id="order">
+        <div class="order-inner">
+            <div>
+                <div class="eyebrow" style="color:#e5b96d">Scan. Chuno. Chuski lo.</div>
+                <h2>Order karna ab aur aasaan.</h2>
+                <p>Shop par QR scan karke apne phone se menu browse karein. Table par serve karwayein ya counter se
+                    pickup lein. Demo mein payment confirmation dikhaya jayega; live payments baad mein merchant setup
+                    ke baad connect honge.</p>
+                <div class="tag">UPI • Card • Online payment (demo)</div><img class="order-mascot" src="kaka-mascot.png"
+                    alt="Kaka welcomes your order">
+            </div>
+            <form class="order-card" onsubmit="startOrder(event)">
+                <div class="row">
+                    <div><label>Outlet chunein</label><select id="outlet">
+                            <option>Gandhi Park</option>
+                            <option>Sootmil</option>
+                        </select></div>
+                    <div><label>Order kaise milega?</label><select id="fulfil" onchange="toggleTable()">
+                            <option value="table">Table par serve</option>
+                            <option value="pickup">Counter pickup</option>
+                        </select></div>
+                </div>
+                <div id="tablewrap"><label>Table number</label><input id="table" placeholder="Jaise: 4"
+                        inputmode="numeric"></div><label>Aapka naam (optional)</label><input id="customer"
+                    placeholder="Naam likhein"><button class="primary" type="submit">Menu se order karein →</button>
+                <p class="payment-note">Checkout par demo online payment step milega.</p>
+            </form>
+        </div>
+    </section>
+    <footer class="footer"><span><img class="footer-logo"
+                src="kaka-rajwadi-logo-transparent.png" alt="">© 2026 Kaka Rajwadi Chai • Aligarh</span><span>Banayi
+            gayi chai ke pyaar se @Preharsh Prabhakar <img class="footer-mascot" src="kaka-mascot.png" alt=""></span></footer>
+    <div class="cart-toast" id="cartToast" aria-live="polite"><span id="cartToastText">Added to cart</span><button
+            onclick="openCart()">View cart →</button><button class="toast-close" aria-label="Close"
+            onclick="hideCartToast()">×</button></div>
+    <div class="modalback" id="modalback" onclick="if(event.target===this)closeCart()">
+        <div class="modal" id="modal"></div>
+    </div>
+    <script>
+        (function () { const first = document.getElementById('namasteText'), second = document.getElementById('welcomeText'), screen = document.getElementById('openingScreen'), reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; const type = (el, text, speed, done) => { let i = 0; const tick = () => { el.textContent = text.slice(0, ++i); if (i < text.length) setTimeout(tick, speed); else if (done) setTimeout(done, 180) }; tick() }; type(first, 'नमस्ते', 100, () => type(second, 'आपका स्वागत करते हैं', 80, () => setTimeout(() => { screen.classList.add('leaving'); setTimeout(() => { screen.remove(); document.body.classList.remove('intro-active') }, 780) }, reduce ? 700 : 800))); if (reduce) setTimeout(() => { screen.classList.add('leaving'); setTimeout(() => screen.remove(), 20) }, 5500) })();
+        const menus = { chai: [['Rajwadi Chai', 'राजवाड़ी चाय', 10, 'Khaas masalon ke saath classic chai'], ['Kulhad Chai', 'कुल्हड़ चाय', 15, 'Mitti ki khushboo, chai ka apnapan'], ['Coffee', 'कॉफी', 20, 'Garam aur creamy coffee'], ['Kulhad Coffee', 'कुल्हड़ कॉफी', 25, 'Kulhad mein coffee ka maza'], ['Kesar Ubalta', 'केसर उबालता', 20, 'Kesar ke swaad wali special chai']], snacks: [['Kulhad Ubalta', 'कुल्हड़ उबालता', 25, 'Garam special kulhad chai'], ['English Poha', 'इंग्लिश पोहा', 20, 'Halka-phulka chatpata snack'], ['Bun Maska', 'बन मस्का', 20, 'Soft bun, buttery bite'], ['Bun Maska Pineapple', 'बन मस्का पाइनएप्पल', 30, 'Pineapple ke saath special bun'], ['Bun Maska Chocolate', 'बन मस्का चॉकलेट', 30, 'Meetha chocolate bun']] }; let cart = []; let active = 'chai';
+        function showMenu(key, el) { active = key; document.querySelectorAll('.tab').forEach(t => t.classList.remove('active')); el.classList.add('active'); document.getElementById('menugrid').innerHTML = menus[key].map((x, i) => { const qty = cart.find(c => c.name === x[0])?.qty || 0; return `<article class="item"><div><h3>${x[0]} <span style="color:#9b8975;font-weight:500;font-size:12px">${x[1]}</span></h3><p>${x[3]}</p>${qty ? `<div class="qty-control"><button aria-label="Decrease ${x[0]}" onclick="changeQty('${key}',${i},-1)">−</button><span>${qty}</span><button aria-label="Add ${x[0]}" onclick="changeQty('${key}',${i},1)">+</button></div>` : `<button class="add" onclick="changeQty('${key}',${i},1)">+ Add</button>`}</div><div class="price">₹${x[2]}</div></article>` }).join('') }
+        function changeQty(k, i, delta) { const x = menus[k][i], found = cart.find(c => c.name === x[0]); if (delta > 0) { if (found) found.qty++; else cart.push({ name: x[0], price: x[2], qty: 1 }) } else if (found) { found.qty--; if (found.qty <= 0) cart = cart.filter(c => c.name !== x[0]) } updateCount(); showMenu(active, document.querySelector('.tab.active')); if (delta > 0) showCartToast(x[0]) }
+        let cartToastTimer; function showCartToast(name) { document.getElementById('cartToastText').textContent = name + ' added to cart'; const toast = document.getElementById('cartToast'); toast.classList.add('show'); clearTimeout(cartToastTimer); cartToastTimer = setTimeout(hideCartToast, 3600) } function hideCartToast() { document.getElementById('cartToast').classList.remove('show') }
+        function updateCount() { document.getElementById('cartcount').textContent = cart.reduce((a, c) => a + c.qty, 0) }
+        function openCart() { hideCartToast(); const m = document.getElementById('modal'); if (!cart.length) { m.innerHTML = '<div class="modalhead"><h2>Your order</h2><button class="close" onclick="closeCart()">×</button></div><div class="empty">Abhi cart khaali hai. Menu se apni chai aur snacks add karein.</div>'; document.getElementById('modalback').classList.add('show'); return } let total = cart.reduce((a, c) => a + c.price * c.qty, 0); m.innerHTML = `<div class="modalhead"><h2>Order summary</h2><button class="close" onclick="closeCart()">×</button></div><p style="color:#81766a;font-size:13px">${document.getElementById('outlet').value} · ${document.getElementById('fulfil').value === 'table' ? 'Table ' + (document.getElementById('table').value || '—') : 'Counter pickup'}</p>${cart.map((c, i) => `<div class="cartline"><span>${c.name} × ${c.qty}</span><span>₹${c.price * c.qty} <button onclick="cart.splice(${i},1);updateCount();openCart()" style="border:0;background:none;color:#9b6454">×</button></span></div>`).join('')}<div class="total"><span>Total</span><span>₹${total}</span></div><button class="primary" style="width:100%" onclick="payDemo()">Pay ₹${total} online (demo)</button><p class="payment-note">Demo only: koi payment charge nahi hoga.</p>`; document.getElementById('modalback').classList.add('show') }
+        function closeCart() { document.getElementById('modalback').classList.remove('show') }
+        function toggleTable() { document.getElementById('tablewrap').style.display = document.getElementById('fulfil').value === 'table' ? 'block' : 'none' }
+        function startOrder(e) { e.preventDefault(); if (document.getElementById('fulfil').value === 'table' && !document.getElementById('table').value) { document.getElementById('table').focus(); return } document.querySelector('#menu').scrollIntoView({ behavior: 'smooth' }); showMenu(active, document.querySelector('.tab.active')); }
+        function payDemo() { let total = cart.reduce((a, c) => a + c.price * c.qty, 0), code = 'KR' + Math.floor(1000 + Math.random() * 9000), fulfil = document.getElementById('fulfil').value === 'table' ? 'Table ' + (document.getElementById('table').value || '—') : 'Counter pickup'; document.getElementById('modal').innerHTML = `<div class="success"><div class="check">✅</div><span class="tag">DEMO ORDER</span><h2>Order received!</h2><p>Order <b>${code}</b> · ${document.getElementById('outlet').value}<br>${fulfil}<br>Total: <b>₹${total}</b></p><p>Demo payment successful. Live UPI/card payment setup baad mein connect hoga.</p><button class="primary" onclick="cart=[];updateCount();closeCart()">Done</button></div>`; cart = []; updateCount(); showMenu(active, document.querySelector('.tab.active')) }
+        const params = new URLSearchParams(location.search); if (params.get('outlet')) { document.getElementById('outlet').value = params.get('outlet') } if (params.get('mode') === 'table') { document.getElementById('fulfil').value = 'table'; document.getElementById('table').value = params.get('table') || '' } if (params.get('mode') === 'pickup') { document.getElementById('fulfil').value = 'pickup'; toggleTable() } showMenu('chai', document.querySelector('.tab.active'));
+    </script>
+</body>
+
+</html>
+
+
+
