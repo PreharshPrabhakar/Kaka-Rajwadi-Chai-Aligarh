@@ -1,0 +1,14 @@
+# Cross-device demo setup
+
+GitHub Pages is static, so shared orders need a hosted database. This demo uses Supabase Auth + Postgres with outlet-level row security.
+
+1. Create a Supabase project.
+2. In the Supabase SQL Editor, run `supabase-setup.sql` from this folder.
+3. In Supabase Auth URL settings, add the published GitHub Pages URL as the Site URL and Redirect URL: `https://preharshprabhakar.github.io/Kaka-Rajwadi-Chai-Aligarh/**`.
+4. In Project Settings → API, copy the Project URL and the public anon/publishable key into `supabase-config.js`.
+5. Publish `index.html`, `owner.html`, `supabase-config.js`, and all image assets together in the repository root.
+6. Register an owner account using an email address, password, and outlet. Confirm the email if Supabase asks for it. The owner dashboard will only query that outlet.
+
+Only the public anon/publishable key belongs in the browser config. Never put a Supabase service-role/secret key in this static website.
+
+Until URL and public key are filled in, the pages retain the same-browser local demo mode. With the Supabase config set, customer demo orders sync to the owner page across devices. Payments remain simulated; no real charge is made.
