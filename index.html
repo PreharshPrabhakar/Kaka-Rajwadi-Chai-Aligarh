@@ -187,6 +187,22 @@
             transform: scaleX(1)
         }
 
+        .track-section { scroll-margin-top: 92px; }
+        .track-card { max-width: 760px; margin: 0 auto; padding: clamp(22px,4vw,38px); background: rgba(255,253,248,.94); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 14px 35px #32120f12; }
+        .track-form { display: flex; gap: 10px; margin-top: 20px; }
+        .track-form input { flex: 1; min-width: 0; padding: 13px 15px; border: 1px solid var(--line); border-radius: 7px; background: #fff; font: inherit; }
+        .track-result { margin-top: 18px; }
+        .track-result:empty { display: none; }
+        .track-result-card { padding: 17px; border: 2px solid var(--line); border-radius: 10px; background: #fffaf0; }
+        .track-result-card h3 { margin: 0 0 8px; color: var(--red); }
+        .track-result-card p { margin: 5px 0; color: var(--muted); }
+        .track-result-card.status-new { border-color: #2e8b57; }
+        .track-result-card.status-preparing { border-color: #d4a900; }
+        .track-result-card.status-ready { border-color: #55aee4; }
+        .track-result-card.status-completed { border-color: #c83e3e; }
+        .track-help { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
+        @media(max-width:600px) { .track-form { flex-direction: column; } }
+
         .cartbtn {
             transition: transform .2s ease, box-shadow .2s ease
         }
@@ -1214,7 +1230,7 @@
             </div>
         </div>
         <div class="navlinks"><a href="#menu">Menu</a><a href="#outlets">Our outlets</a><a href="#order">Order
-                online</a><a href="owner.html">Owner portal</a><button class="cartbtn" onclick="openCart()">Your order <span id="cartcount">0</span></button>
+                online</a><a href="#track-order">Track order</a><a href="owner.html">Owner portal</a><button class="cartbtn" onclick="openCart()">Your order <span id="cartcount">0</span></button>
         </div>
     </nav>
     <header class="hero">
@@ -1261,6 +1277,17 @@
                         par dekhein ↗</a></div>
                 <div class="location"><strong>Contact</strong><span>Demo number: +91 90000 00000</span></div>
             </aside>
+        </div>
+    </section>
+    <section class="section track-section" id="track-order">
+        <div class="sectionhead"><div><div class="eyebrow">Order ki jaankari</div><h2>Apna order track karein</h2></div><p>Receipt par mila order number daal kar latest status dekhein.</p></div>
+        <div class="track-card">
+            <form class="track-form" onsubmit="trackCustomerOrder(event)">
+                <input id="trackOrderCode" autocomplete="off" maxlength="24" placeholder="Jaise: KR1234567890ABCDEF" aria-label="Order number" required>
+                <button class="primary" id="trackOrderButton" type="submit">Status dekhein</button>
+            </form>
+            <p class="track-help">Order number order confirmation message par milega.</p>
+            <div class="track-result" id="trackOrderResult" aria-live="polite"></div>
         </div>
     </section>
     <section class="order-section" id="order">
@@ -1314,7 +1341,9 @@
         function closeCart() { document.getElementById('modalback').classList.remove('show') }
         function toggleTable() { document.getElementById('tablewrap').style.display = document.getElementById('fulfil').value === 'table' ? 'block' : 'none' }
         function startOrder(e) { e.preventDefault(); if (document.getElementById('fulfil').value === 'table' && !document.getElementById('table').value) { document.getElementById('table').focus(); return } document.querySelector('#menu').scrollIntoView({ behavior: 'smooth' }); showMenu(active, document.querySelector('.tab.active')); }
-        async function payDemo(){const total=cart.reduce((a,c)=>a+c.price*c.qty,0),code='KR'+Math.floor(1000+Math.random()*9000),outlet=document.getElementById('outlet').value,fulfil=document.getElementById('fulfil').value==='table'?'Table '+(document.getElementById('table').value||'—'):'Counter pickup',table=document.getElementById('table').value||'',customer=document.getElementById('customer').value.trim()||'Guest',items=cart.map(c=>({name:c.name,qty:c.qty,price:c.price}));if(sharedBackend){const{error}=await supabaseClient.from('orders').insert({order_code:code,outlet,fulfilment:fulfil,table_number:table,customer_name:customer,items,total,status:'New',payment_status:'Paid (Demo)'});if(error){const modal=document.getElementById('modal');modal.innerHTML='';const msg=document.createElement('p');msg.textContent='Order save nahi hua: '+error.message;modal.appendChild(msg);const retry=document.createElement('button');retry.className='primary';retry.textContent='Back to order';retry.onclick=()=>closeCart();modal.appendChild(retry);return}}else{const order={id:code,createdAt:new Date().toISOString(),outlet,fulfil,table,customer,items,total,status:'New',payment:'Demo paid',paymentStatus:'Paid (Demo)'};try{const orders=JSON.parse(localStorage.getItem('kaka_demo_orders')||'[]');orders.unshift(order);localStorage.setItem('kaka_demo_orders',JSON.stringify(orders))}catch(e){}}document.getElementById('modal').innerHTML=`<div class="success"><div class="check">✅</div><span class="tag">DEMO ORDER</span><h2>Order received!</h2><p>Order <b>${code}</b> · ${outlet}<br>${fulfil}<br>Total: <b>₹${total}</b></p><p>Demo payment successful. Live UPI/card payment setup baad mein connect hoga.</p><button class="primary" onclick="cart=[];updateCount();closeCart()">Done</button></div>`;cart=[];updateCount();showMenu(active,document.querySelector('.tab.active'))}
+        function createOrderCode(){const bytes=new Uint8Array(8);crypto.getRandomValues(bytes);return 'KR'+Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('').toUpperCase()}
+        async function trackCustomerOrder(event){event.preventDefault();const code=document.getElementById('trackOrderCode').value.trim().toUpperCase(),result=document.getElementById('trackOrderResult'),button=document.getElementById('trackOrderButton');result.textContent='';button.disabled=true;button.textContent='Dhoondh rahe hain…';try{let order;if(sharedBackend){const{data,error}=await supabaseClient.rpc('lookup_order_status',{tracking_code:code});if(error)throw error;order=Array.isArray(data)?data[0]:data}else{const orders=JSON.parse(localStorage.getItem('kaka_demo_orders')||'[]');order=orders.find(o=>String(o.id).toUpperCase()===code)}if(!order){result.innerHTML='<div class="track-result-card"><h3>Order nahi mila</h3><p>Order number dobara check karke try karein.</p></div>';return}const items=Array.isArray(order.items)?order.items:[];result.innerHTML=`<div class="track-result-card status-${String(order.status||'New').toLowerCase()}"><h3>Order ${escapeOwnerText(order.order_code||order.id)} · ${escapeOwnerText(order.status||'New')}</h3><p>${escapeOwnerText(order.outlet||'')} · ${escapeOwnerText(order.fulfilment||order.fulfil||'')}</p><p>Total: ₹${Number(order.total)||0} · ${new Date(order.created_at||order.createdAt).toLocaleString()}</p>${items.length?`<p>${items.map(item=>`${escapeOwnerText(item.name)} × ${Number(item.qty)||0}`).join(' · ')}</p>`:''}</div>`}catch(error){result.innerHTML='<div class="track-result-card"><h3>Status load nahi hua</h3><p>Connection check karke thodi der baad phir try karein.</p></div>';console.error('Order tracking failed:',error)}finally{button.disabled=false;button.textContent='Status dekhein'}}
+        async function payDemo(){const total=cart.reduce((a,c)=>a+c.price*c.qty,0),code=createOrderCode(),outlet=document.getElementById('outlet').value,fulfil=document.getElementById('fulfil').value==='table'?'Table '+(document.getElementById('table').value||'—'):'Counter pickup',table=document.getElementById('table').value||'',customer=document.getElementById('customer').value.trim()||'Guest',items=cart.map(c=>({name:c.name,qty:c.qty,price:c.price}));if(sharedBackend){const{error}=await supabaseClient.from('orders').insert({order_code:code,outlet,fulfilment:fulfil,table_number:table,customer_name:customer,items,total,status:'New',payment_status:'Paid (Demo)'});if(error){const modal=document.getElementById('modal');modal.innerHTML='';const msg=document.createElement('p');msg.textContent='Order save nahi hua: '+error.message;modal.appendChild(msg);const retry=document.createElement('button');retry.className='primary';retry.textContent='Back to order';retry.onclick=()=>closeCart();modal.appendChild(retry);return}}else{const order={id:code,createdAt:new Date().toISOString(),outlet,fulfil,table,customer,items,total,status:'New',payment:'Demo paid',paymentStatus:'Paid (Demo)'};try{const orders=JSON.parse(localStorage.getItem('kaka_demo_orders')||'[]');orders.unshift(order);localStorage.setItem('kaka_demo_orders',JSON.stringify(orders))}catch(e){}}document.getElementById('modal').innerHTML=`<div class="success"><div class="check">✅</div><span class="tag">DEMO ORDER</span><h2>Order received!</h2><p>Order <b>${code}</b> · ${outlet}<br>${fulfil}<br>Total: <b>₹${total}</b></p><p>Demo payment successful. Live UPI/card payment setup baad mein connect hoga.</p><button class="primary" onclick="cart=[];updateCount();closeCart()">Done</button></div>`;cart=[];updateCount();showMenu(active,document.querySelector('.tab.active'))}
         const params = new URLSearchParams(location.search); if (params.get('outlet')) { document.getElementById('outlet').value = params.get('outlet') } if (params.get('mode') === 'table') { document.getElementById('fulfil').value = 'table'; document.getElementById('table').value = params.get('table') || '' } if (params.get('mode') === 'pickup') { document.getElementById('fulfil').value = 'pickup'; toggleTable() } showMenu('chai', document.querySelector('.tab.active'));
     </script>
 <script>

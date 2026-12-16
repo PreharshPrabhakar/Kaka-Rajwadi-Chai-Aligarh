@@ -9,6 +9,8 @@ GitHub Pages is static, so shared orders need a hosted database. This demo uses 
 5. Publish `index.html`, `owner.html`, `supabase-config.js`, and all image assets together in the repository root.
 6. Register an owner account using an email address, password, and outlet. Confirm the email if Supabase asks for it. The owner dashboard will only query that outlet.
 
+For the customer order-status lookup, run `supabase-order-tracking.sql` once in the Supabase SQL Editor. This adds a lookup function that returns only the details shown to customers for the exact order number entered.
+
 Only the public anon/publishable key belongs in the browser config. Never put a Supabase service-role/secret key in this static website.
 
 Until URL and public key are filled in, the pages retain the same-browser local demo mode. With the Supabase config set, customer demo orders sync to the owner page across devices. Payments remain simulated; no real charge is made.

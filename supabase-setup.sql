@@ -89,3 +89,27 @@ drop trigger if exists create_owner_profile_after_signup on auth.users;
 create trigger create_owner_profile_after_signup
 after insert on auth.users
 for each row execute function public.create_owner_profile_from_signup();
+
+-- Public order tracking returns only customer-facing details for one exact code.
+create or replace function public.lookup_order_status(tracking_code text)
+returns table (
+  order_code text,
+  status text,
+  outlet text,
+  fulfilment text,
+  total integer,
+  items jsonb,
+  created_at timestamptz
+)
+language sql
+security definer
+set search_path = ''
+as $$
+  select o.order_code, o.status, o.outlet, o.fulfilment, o.total, o.items, o.created_at
+  from public.orders as o
+  where upper(o.order_code) = upper(trim(tracking_code))
+  limit 1;
+$$;
+
+revoke all on function public.lookup_order_status(text) from public;
+grant execute on function public.lookup_order_status(text) to anon, authenticated;
