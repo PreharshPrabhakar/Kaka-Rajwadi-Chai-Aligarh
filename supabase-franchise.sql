@@ -25,7 +25,24 @@ returns boolean
 language sql stable security definer
 set search_path = ''
 as $$
-  select exists(select 1 from public.franchise_admins a where a.user_id = (select auth.uid()));
+  select exists(
+    select 1 from public.franchise_admins a
+    where a.user_id = coalesce(
+        (select auth.uid()),
+        nullif(current_setting('request.jwt.claim.sub', true), '')::uuid,
+        nullif((nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub'), '')::uuid
+      )
+      or exists (
+        select 1 from auth.users u
+        where u.id = a.user_id
+          and lower(u.email) = lower(coalesce(
+            (select auth.jwt() ->> 'email'),
+            nullif(current_setting('request.jwt.claim.email', true), ''),
+            nullif((nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'email'), '')
+          ))
+      )
+    )
+  );
 $$;
 revoke all on function public.is_franchise_admin() from public;
 grant execute on function public.is_franchise_admin() to anon,authenticated;
