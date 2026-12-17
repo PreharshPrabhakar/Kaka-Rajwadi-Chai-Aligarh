@@ -13,6 +13,13 @@ For the customer order-status lookup, run `supabase-order-tracking.sql` once in 
 
 For shared customer feedback, also run `supabase-feedback.sql` once in the SQL Editor. Each feedback includes the chosen outlet, customer name, 1–5 star rating, and optional message. Owners can read only their outlet's feedback. Customers can see the average and count, and open the customer review panel to read submitted names, ratings, and messages.
 
+For the franchise portal:
+
+1. Run `supabase-franchise.sql` once after the core and feedback SQL.
+2. In Supabase Authentication → Users, create the franchise login with the email and password you want to use. This email is the unique login ID; keep the password private.
+3. Replace `YOUR_FRANCHISE_EMAIL` in `supabase-franchise-bootstrap.sql` with that email and run the file in SQL Editor. Only accounts listed in `franchise_admins` can enter the franchise portal.
+4. Push `franchise.html`, `franchise.js`, the updated `index.html`, and all existing assets to GitHub Pages. The Franchise portal button appears on the owner page only.
+
 Only the public anon/publishable key belongs in the browser config. Never put a Supabase service-role/secret key in this static website.
 
 Until URL and public key are filled in, the pages retain the same-browser local demo mode. With the Supabase config set, customer demo orders sync to the owner page across devices. Payments remain simulated; no real charge is made.
