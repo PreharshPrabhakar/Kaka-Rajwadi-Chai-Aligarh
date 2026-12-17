@@ -167,6 +167,29 @@ $$;
 revoke all on function public.update_franchise_owner_details(uuid,text,text) from public;
 grant execute on function public.update_franchise_owner_details(uuid,text,text) to authenticated;
 
+create or replace function public.update_owner_profile_details(display_name text, phone_number text)
+returns void
+language plpgsql security definer
+set search_path = ''
+as $$
+declare current_owner_id uuid;
+begin
+  current_owner_id := auth.uid();
+  if current_owner_id is null then
+    raise exception using errcode = '42501', message = 'Sign in to update owner details';
+  end if;
+  if char_length(trim(coalesce(display_name,''))) not between 1 and 80 or char_length(coalesce(phone_number,'')) > 20 then
+    raise exception using errcode = '22023', message = 'Owner name or phone number is invalid';
+  end if;
+  update public.owner_profiles p
+  set owner_name = trim(display_name), owner_phone = trim(coalesce(phone_number,''))
+  where p.user_id = current_owner_id and p.approval_status = 'approved';
+  if not found then raise exception 'Approved owner profile not found'; end if;
+end;
+$$;
+revoke all on function public.update_owner_profile_details(text,text) from public;
+grant execute on function public.update_owner_profile_details(text,text) to authenticated;
+
 drop policy if exists "franchise admins read all owner profiles" on public.owner_profiles;
 create policy "franchise admins read all owner profiles" on public.owner_profiles for select to authenticated using (public.is_franchise_admin());
 drop policy if exists "franchise admins approve owners" on public.owner_profiles;
