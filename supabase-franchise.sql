@@ -108,6 +108,27 @@ $$;
 revoke all on function public.delete_franchise_outlet(text) from public;
 grant execute on function public.delete_franchise_outlet(text) to authenticated;
 
+create or replace function public.set_franchise_owner_approval(owner_user_id uuid, new_status text)
+returns void
+language plpgsql security definer
+set search_path = ''
+as $$
+begin
+  if not public.is_franchise_admin() then
+    raise exception using errcode = '42501', message = 'Franchise admin access required';
+  end if;
+  if new_status is null or new_status not in ('approved','declined') then
+    raise exception using errcode = '22023', message = 'Choose approved or declined';
+  end if;
+  update public.owner_profiles p
+  set approval_status = new_status
+  where p.user_id = owner_user_id and p.approval_status = 'pending';
+  if not found then raise exception 'Pending owner request not found or already handled'; end if;
+end;
+$$;
+revoke all on function public.set_franchise_owner_approval(uuid,text) from public;
+grant execute on function public.set_franchise_owner_approval(uuid,text) to authenticated;
+
 drop policy if exists "franchise admins read all owner profiles" on public.owner_profiles;
 create policy "franchise admins read all owner profiles" on public.owner_profiles for select to authenticated using (public.is_franchise_admin());
 drop policy if exists "franchise admins approve owners" on public.owner_profiles;

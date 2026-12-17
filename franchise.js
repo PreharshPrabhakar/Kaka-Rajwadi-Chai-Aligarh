@@ -70,8 +70,8 @@ async function loadFranchiseOwnerRequests() {
 }
 
 async function setFranchiseOwnerStatus(userId, status) {
-  const { error } = await supabaseClient.from('owner_profiles').update({ approval_status: status }).eq('user_id', userId);
-  if (error) { alert('Owner request update nahi hua. Franchise permissions check karein.'); return; }
+  const { error } = await supabaseClient.rpc('set_franchise_owner_approval', { owner_user_id: userId, new_status: status });
+  if (error) { alert(`Owner request update nahi hua: ${error.message}`); return; }
   await loadFranchiseOwnerRequests();
 }
 
