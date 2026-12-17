@@ -5,6 +5,7 @@ create table if not exists public.outlets (
   name text primary key check (char_length(trim(name)) between 2 and 80),
   address text not null default '',
   is_active boolean not null default true,
+  is_deleted boolean not null default false,
   created_at timestamptz not null default now()
 );
 
@@ -12,6 +13,7 @@ insert into public.outlets(name,address) values
   ('Gandhi Park','Aligarh, Uttar Pradesh'),
   ('Sootmil','Aligarh, Uttar Pradesh')
 on conflict (name) do nothing;
+alter table public.outlets add column if not exists is_deleted boolean not null default false;
 
 create table if not exists public.franchise_admins (
   user_id uuid primary key references auth.users(id) on delete cascade,
@@ -30,12 +32,14 @@ grant execute on function public.is_franchise_admin() to anon,authenticated;
 
 alter table public.owner_profiles add column if not exists approval_status text not null default 'approved';
 alter table public.owner_profiles add column if not exists login_id text;
+alter table public.owner_profiles add column if not exists owner_name text not null default '';
+alter table public.owner_profiles add column if not exists owner_phone text not null default '';
 alter table public.owner_profiles drop constraint if exists owner_profiles_outlet_check;
 alter table public.orders drop constraint if exists orders_outlet_check;
 alter table public.customer_feedback drop constraint if exists customer_feedback_outlet_check;
 alter table public.owner_profiles drop constraint if exists owner_profiles_approval_status_check;
-alter table public.owner_profiles add constraint owner_profiles_approval_status_check check (approval_status in ('pending','approved','declined'));
-update public.owner_profiles p set login_id = u.email from auth.users u where p.user_id = u.id and p.login_id is null;
+alter table public.owner_profiles add constraint owner_profiles_approval_status_check check (approval_status in ('pending','approved','declined','restricted'));
+update public.owner_profiles p set login_id = u.email, owner_name = coalesce(nullif(u.raw_user_meta_data ->> 'owner_name',''),p.owner_name), owner_phone = coalesce(nullif(u.raw_user_meta_data ->> 'owner_phone',''),p.owner_phone) from auth.users u where p.user_id = u.id and (p.login_id is null or p.owner_name = '' or p.owner_phone = '');
 create unique index if not exists owner_profiles_login_id_lower_key on public.owner_profiles (lower(login_id)) where login_id is not null;
 
 create table if not exists public.menu_items (
@@ -77,7 +81,7 @@ grant select on public.owner_profiles to authenticated;
 grant select on public.orders to authenticated;
 
 drop policy if exists "public can see active outlets" on public.outlets;
-create policy "public can see active outlets" on public.outlets for select to anon,authenticated using (is_active or public.is_franchise_admin());
+create policy "public can see active outlets" on public.outlets for select to anon,authenticated using ((is_active and not is_deleted) or public.is_franchise_admin());
 drop policy if exists "franchise admins manage outlets" on public.outlets;
 create policy "franchise admins manage outlets" on public.outlets for all to authenticated using (public.is_franchise_admin()) with check (public.is_franchise_admin());
 drop policy if exists "users can see their own admin membership" on public.franchise_admins;
@@ -96,13 +100,9 @@ begin
   if not public.is_franchise_admin() then
     raise exception using errcode = '42501', message = 'Franchise admin access required';
   end if;
-  if exists(select 1 from public.owner_profiles p where p.outlet = outlet_name)
-    or exists(select 1 from public.orders o where o.outlet = outlet_name)
-    or exists(select 1 from public.customer_feedback f where f.outlet = outlet_name) then
-    raise exception using errcode = '23503', message = 'Outlet has owner accounts, orders, or feedback; hide it instead.';
-  end if;
-  delete from public.outlets where name = outlet_name;
-  if not found then raise exception 'Outlet not found'; end if;
+  if not exists(select 1 from public.outlets o where o.name = outlet_name) then raise exception 'Outlet not found'; end if;
+  delete from auth.users u using public.owner_profiles p where p.user_id = u.id and p.outlet = outlet_name;
+  update public.outlets set is_active = false, is_deleted = true where name = outlet_name;
 end;
 $$;
 revoke all on function public.delete_franchise_outlet(text) from public;
@@ -117,17 +117,38 @@ begin
   if not public.is_franchise_admin() then
     raise exception using errcode = '42501', message = 'Franchise admin access required';
   end if;
-  if new_status is null or new_status not in ('approved','declined') then
-    raise exception using errcode = '22023', message = 'Choose approved or declined';
+  if new_status is null or new_status not in ('approved','declined','restricted') then
+    raise exception using errcode = '22023', message = 'Choose approved, declined, or restricted';
   end if;
   update public.owner_profiles p
   set approval_status = new_status
-  where p.user_id = owner_user_id and p.approval_status = 'pending';
-  if not found then raise exception 'Pending owner request not found or already handled'; end if;
+  where p.user_id = owner_user_id;
+  if not found then raise exception 'Owner account not found'; end if;
 end;
 $$;
 revoke all on function public.set_franchise_owner_approval(uuid,text) from public;
 grant execute on function public.set_franchise_owner_approval(uuid,text) to authenticated;
+
+create or replace function public.update_franchise_owner_details(owner_user_id uuid, display_name text, phone_number text)
+returns void
+language plpgsql security definer
+set search_path = ''
+as $$
+begin
+  if not public.is_franchise_admin() then
+    raise exception using errcode = '42501', message = 'Franchise admin access required';
+  end if;
+  if char_length(trim(coalesce(display_name,''))) not between 1 and 80 or char_length(coalesce(phone_number,'')) > 20 then
+    raise exception using errcode = '22023', message = 'Owner name or phone number is invalid';
+  end if;
+  update public.owner_profiles p
+  set owner_name = trim(display_name), owner_phone = trim(coalesce(phone_number,''))
+  where p.user_id = owner_user_id;
+  if not found then raise exception 'Owner account not found'; end if;
+end;
+$$;
+revoke all on function public.update_franchise_owner_details(uuid,text,text) from public;
+grant execute on function public.update_franchise_owner_details(uuid,text,text) to authenticated;
 
 drop policy if exists "franchise admins read all owner profiles" on public.owner_profiles;
 create policy "franchise admins read all owner profiles" on public.owner_profiles for select to authenticated using (public.is_franchise_admin());
@@ -183,8 +204,8 @@ begin
   if not exists(select 1 from public.outlets o where o.name = selected_outlet and o.is_active) then
     raise exception 'Choose an active Kaka Rajwadi outlet';
   end if;
-  insert into public.owner_profiles(user_id, outlet, approval_status, login_id)
-  values(new.id, selected_outlet, 'pending', new.email);
+  insert into public.owner_profiles(user_id, outlet, approval_status, login_id, owner_name, owner_phone)
+  values(new.id, selected_outlet, 'pending', new.email, coalesce(new.raw_user_meta_data ->> 'owner_name',''), coalesce(new.raw_user_meta_data ->> 'owner_phone',''));
   return new;
 end;
 $$;
@@ -195,7 +216,7 @@ for each row execute function public.create_owner_profile_from_signup();
 create or replace function public.public_outlet_list()
 returns table(name text,address text)
 language sql stable security definer set search_path = ''
-as $$ select o.name,o.address from public.outlets o where o.is_active order by o.name; $$;
+as $$ select o.name,o.address from public.outlets o where o.is_active and not o.is_deleted order by o.name; $$;
 revoke all on function public.public_outlet_list() from public;
 grant execute on function public.public_outlet_list() to anon,authenticated;
 

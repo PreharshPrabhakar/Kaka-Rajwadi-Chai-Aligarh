@@ -15,12 +15,12 @@ For shared customer feedback, also run `supabase-feedback.sql` once in the SQL E
 
 For the franchise portal:
 
-1. Run `supabase-franchise.sql` after the core and feedback SQL. If the franchise portal is already set up, run the updated file again to enable the latest approval and delete controls.
+1. Run `supabase-franchise.sql` after the core and feedback SQL. If the franchise portal is already set up, run the updated file again to enable owner details, temporary restrictions, and outlet deletion.
 2. In Supabase Authentication → Users, create the franchise login with the email and password you want to use. This email is the unique login ID; keep the password private.
 3. Replace `YOUR_FRANCHISE_EMAIL` in `supabase-franchise-bootstrap.sql` with that email and run the file in SQL Editor. Only accounts listed in `franchise_admins` can enter the franchise portal.
 4. Push `franchise.html`, `franchise.js`, the updated `index.html`, and all existing assets to GitHub Pages. The Franchise portal button appears on the owner page only.
 
-Menu items can be deleted by the franchise admin. An outlet can be deleted only when it has no owner accounts, orders, or feedback; otherwise hide it to keep its history and owner access intact.
+Outlet-owner registration now collects the owner's name, phone, and login email. The franchise portal shows those details per outlet, lets the admin edit them, and can temporarily restrict or restore a specific owner's access. Deleting an outlet permanently deletes its linked Auth owner accounts and profiles; past orders and feedback remain in history and analysis. Menu items can also be permanently deleted.
 
 Only the public anon/publishable key belongs in the browser config. Never put a Supabase service-role/secret key in this static website.
 
