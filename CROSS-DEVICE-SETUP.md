@@ -11,7 +11,7 @@ GitHub Pages is static, so shared orders need a hosted database. This demo uses 
 
 For the customer order-status lookup, run `supabase-order-tracking.sql` once in the Supabase SQL Editor. This adds a lookup function that returns only the details shown to customers for the exact order number entered.
 
-For shared customer feedback, also run `supabase-feedback.sql` once in the SQL Editor. Customer names, 1–5 star ratings, and optional messages are saved in Supabase. The customer page displays the shared rating count and average; it does not publicly list names or messages.
+For shared customer feedback, also run `supabase-feedback.sql` once in the SQL Editor. Each feedback includes the chosen outlet, customer name, 1–5 star rating, and optional message. Owners can read only their outlet's feedback. Customers can see the average and count, and open the customer review panel to read submitted names, ratings, and messages.
 
 Only the public anon/publishable key belongs in the browser config. Never put a Supabase service-role/secret key in this static website.
 
