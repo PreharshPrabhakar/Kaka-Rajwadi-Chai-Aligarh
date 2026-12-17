@@ -37,7 +37,8 @@ document.getElementById('franchiseLoginForm').addEventListener('submit', async e
 
 async function logoutFranchiseAdmin() {
   await supabaseClient.auth.signOut();
-  document.getElementById('franchiseApp').classList.remove('logged-in');
+  document.getElementById('franchiseApp').classList.remove('logged-in', 'mobile-menu-open');
+  document.getElementById('franchiseNavToggle').setAttribute('aria-expanded', 'false');
   document.getElementById('franchiseLoginPanel').hidden = false;
   document.getElementById('franchiseDashboard').hidden = true;
   document.getElementById('franchiseLogoutButton').hidden = true;
