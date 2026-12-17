@@ -11,6 +11,8 @@ GitHub Pages is static, so shared orders need a hosted database. This demo uses 
 
 For the customer order-status lookup, run `supabase-order-tracking.sql` once in the Supabase SQL Editor. This adds a lookup function that returns only the details shown to customers for the exact order number entered.
 
+For shared customer feedback, also run `supabase-feedback.sql` once in the SQL Editor. Customer names, 1–5 star ratings, and optional messages are saved in Supabase. The customer page displays the shared rating count and average; it does not publicly list names or messages.
+
 Only the public anon/publishable key belongs in the browser config. Never put a Supabase service-role/secret key in this static website.
 
 Until URL and public key are filled in, the pages retain the same-browser local demo mode. With the Supabase config set, customer demo orders sync to the owner page across devices. Payments remain simulated; no real charge is made.
