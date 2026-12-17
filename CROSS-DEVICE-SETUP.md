@@ -15,7 +15,7 @@ For shared customer feedback, also run `supabase-feedback.sql` once in the SQL E
 
 For the franchise portal:
 
-1. Run `supabase-franchise.sql` once after the core and feedback SQL.
+1. Run `supabase-franchise.sql` after the core and feedback SQL. If you ran an earlier version already, run this updated file again before creating the franchise login.
 2. In Supabase Authentication → Users, create the franchise login with the email and password you want to use. This email is the unique login ID; keep the password private.
 3. Replace `YOUR_FRANCHISE_EMAIL` in `supabase-franchise-bootstrap.sql` with that email and run the file in SQL Editor. Only accounts listed in `franchise_admins` can enter the franchise portal.
 4. Push `franchise.html`, `franchise.js`, the updated `index.html`, and all existing assets to GitHub Pages. The Franchise portal button appears on the owner page only.

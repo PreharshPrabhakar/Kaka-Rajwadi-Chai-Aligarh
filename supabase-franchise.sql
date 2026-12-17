@@ -131,7 +131,12 @@ set search_path = ''
 as $$
 declare selected_outlet text;
 begin
-  selected_outlet := new.raw_user_meta_data ->> 'outlet';
+  selected_outlet := nullif(trim(new.raw_user_meta_data ->> 'outlet'), '');
+  -- Dashboard-created franchise admin users have no outlet metadata. They get
+  -- access separately through franchise_admins and do not need an owner profile.
+  if selected_outlet is null then
+    return new;
+  end if;
   if not exists(select 1 from public.outlets o where o.name = selected_outlet and o.is_active) then
     raise exception 'Choose an active Kaka Rajwadi outlet';
   end if;
