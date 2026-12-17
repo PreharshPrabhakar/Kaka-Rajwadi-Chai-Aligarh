@@ -87,7 +87,9 @@ async function loadFranchiseOutlets() {
     title.textContent = outlet.name; address.className = 'owner-muted'; address.textContent = `${outlet.address} · ${outlet.is_active ? 'Active' : 'Hidden from customers'}`; info.append(title, address);
     const button = document.createElement('button'); button.type = 'button'; button.textContent = outlet.is_active ? 'Hide outlet' : 'Show outlet';
     button.className = outlet.is_active ? 'owner-switch' : 'primary'; button.addEventListener('click', () => setFranchiseOutletActive(outlet.name, !outlet.is_active));
-    row.append(info, button); host.appendChild(row);
+    const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'franchise-delete-button'; remove.textContent = 'Delete'; remove.addEventListener('click', () => deleteFranchiseOutlet(outlet.name));
+    const actions = document.createElement('div'); actions.className = 'franchise-row-actions'; actions.append(button, remove);
+    row.append(info, actions); host.appendChild(row);
   });
 }
 
@@ -103,6 +105,13 @@ document.getElementById('franchiseAddOutletForm').addEventListener('submit', asy
 async function setFranchiseOutletActive(name, is_active) {
   const { error } = await supabaseClient.from('outlets').update({ is_active }).eq('name', name);
   if (error) { alert('Outlet update nahi hua.'); return; }
+  await loadFranchiseOutlets(); await loadPublicOutlets();
+}
+
+async function deleteFranchiseOutlet(name) {
+  if (!confirm(`${name} outlet delete karein? Jis outlet ke owners, orders ya feedback hain, use delete karne ke bajay hide karna hoga.`)) return;
+  const { error } = await supabaseClient.rpc('delete_franchise_outlet', { outlet_name: name });
+  if (error) { alert(error.message || 'Outlet delete nahi hua. Existing records hon to outlet hide karein.'); return; }
   await loadFranchiseOutlets(); await loadPublicOutlets();
 }
 
@@ -131,7 +140,9 @@ async function loadFranchiseMenuItems() {
     const active = document.createElement('input'); active.type = 'checkbox'; active.checked = item.is_active; activeLabel.append(active, document.createTextNode('Visible'));
     const save = document.createElement('button'); save.className = 'primary'; save.type = 'button'; save.textContent = 'Save';
     save.addEventListener('click', () => saveFranchiseMenuItem(item.id, { name: name.input.value.trim(), hindi: hindi.input.value.trim(), price: Number(price.input.value), description: description.input.value.trim(), category: category.value, is_active: active.checked }));
-    [name.label, hindi.label, categoryLabel, price.label, description.label, activeLabel, save].forEach(element => row.appendChild(element)); host.appendChild(row);
+    const remove = document.createElement('button'); remove.className = 'franchise-delete-button'; remove.type = 'button'; remove.textContent = 'Delete'; remove.addEventListener('click', () => deleteFranchiseMenuItem(item.id, item.name_en));
+    const actions = document.createElement('div'); actions.className = 'franchise-menu-actions'; actions.append(save, remove);
+    [name.label, hindi.label, categoryLabel, price.label, description.label, activeLabel, actions].forEach(element => row.appendChild(element)); host.appendChild(row);
   });
 }
 
@@ -139,6 +150,13 @@ async function saveFranchiseMenuItem(id, values) {
   if (!values.name || !Number.isFinite(values.price) || values.price < 0) { alert('Item name aur valid price daalein.'); return; }
   const { error } = await supabaseClient.from('menu_items').update({ name_en: values.name, name_hi: values.hindi, price: values.price, description: values.description, category: values.category, is_active: values.is_active, updated_at: new Date().toISOString() }).eq('id', id);
   if (error) { alert('Menu update nahi hua. Item name unique hona chahiye.'); return; }
+  await loadFranchiseMenuItems(); await loadPublicMenu();
+}
+
+async function deleteFranchiseMenuItem(id, name) {
+  if (!confirm(`${name} ko customer menu se permanently delete karein?`)) return;
+  const { error } = await supabaseClient.from('menu_items').delete().eq('id', id);
+  if (error) { alert('Menu item delete nahi hua. Franchise permissions check karein.'); return; }
   await loadFranchiseMenuItems(); await loadPublicMenu();
 }
 

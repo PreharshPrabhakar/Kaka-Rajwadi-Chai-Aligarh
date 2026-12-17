@@ -71,7 +71,7 @@ grant select on public.outlets to anon,authenticated;
 grant insert,update on public.outlets to authenticated;
 grant select on public.franchise_admins to authenticated;
 grant select on public.menu_items to anon,authenticated;
-grant insert,update on public.menu_items to authenticated;
+grant insert,update,delete on public.menu_items to authenticated;
 grant update (approval_status) on public.owner_profiles to authenticated;
 grant select on public.owner_profiles to authenticated;
 grant select on public.orders to authenticated;
@@ -86,6 +86,28 @@ drop policy if exists "public can see active menu items" on public.menu_items;
 create policy "public can see active menu items" on public.menu_items for select to anon,authenticated using (is_active or public.is_franchise_admin());
 drop policy if exists "franchise admins manage menu items" on public.menu_items;
 create policy "franchise admins manage menu items" on public.menu_items for all to authenticated using (public.is_franchise_admin()) with check (public.is_franchise_admin());
+
+create or replace function public.delete_franchise_outlet(outlet_name text)
+returns void
+language plpgsql security definer
+set search_path = ''
+as $$
+begin
+  if not public.is_franchise_admin() then
+    raise exception using errcode = '42501', message = 'Franchise admin access required';
+  end if;
+  if exists(select 1 from public.owner_profiles p where p.outlet = outlet_name)
+    or exists(select 1 from public.orders o where o.outlet = outlet_name)
+    or exists(select 1 from public.customer_feedback f where f.outlet = outlet_name) then
+    raise exception using errcode = '23503', message = 'Outlet has owner accounts, orders, or feedback; hide it instead.';
+  end if;
+  delete from public.outlets where name = outlet_name;
+  if not found then raise exception 'Outlet not found'; end if;
+end;
+$$;
+revoke all on function public.delete_franchise_outlet(text) from public;
+grant execute on function public.delete_franchise_outlet(text) to authenticated;
+
 drop policy if exists "franchise admins read all owner profiles" on public.owner_profiles;
 create policy "franchise admins read all owner profiles" on public.owner_profiles for select to authenticated using (public.is_franchise_admin());
 drop policy if exists "franchise admins approve owners" on public.owner_profiles;
